@@ -1,0 +1,501 @@
+/* Базовые стили и сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-light: #e8f5e9;
+    --primary: #81c784;
+    --primary-dark: #4caf50;
+    --secondary: #a5d6a7;
+    --accent: #66bb6a;
+    --text-dark: #2e7d32;
+    --text-light: #388e3c;
+    --text-gray: #616161;
+    --white: #ffffff;
+    --danger: #ef5350;
+    --shadow: rgba(76, 175, 80, 0.15);
+    --gradient: linear-gradient(135deg, #a5d6a7 0%, #81c784 100%);
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-gray);
+    background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 20px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px var(--shadow);
+    border: 1px solid var(--secondary);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.logo i {
+    font-size: 2.8rem;
+    color: var(--primary-dark);
+    animation: leaf-float 3s ease-in-out infinite;
+}
+
+@keyframes leaf-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.header h1 {
+    color: var(--text-dark);
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-top: 10px;
+}
+
+/* Основной контент */
+.main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Секции */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--secondary);
+}
+
+.section-header i {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+}
+
+.section-header h2 {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+
+/* Форма добавления задачи */
+.add-task {
+    background: var(--white);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px var(--shadow);
+    border: 1px solid var(--primary);
+    transition: transform 0.3s ease;
+}
+
+.add-task:hover {
+    transform: translateY(-5px);
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+label i {
+    color: var(--primary-dark);
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid var(--secondary);
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--primary-light);
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.3);
+    background: var(--white);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.char-counter {
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Кнопки */
+.btn-add {
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    padding: 18px 40px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.btn-add:active {
+    transform: translateY(-1px);
+}
+
+/* Список задач */
+.tasks h2 span {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.tasks-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+/* Карточка задачи */
+.task-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px var(--shadow);
+    border: 1px solid var(--secondary);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--gradient);
+}
+
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(76, 175, 80, 0.25);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.task-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    flex: 1;
+    line-height: 1.4;
+    padding-right: 15px;
+}
+
+.task-date {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.task-description {
+    color: var(--text-gray);
+    margin-bottom: 25px;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    padding-left: 5px;
+    border-left: 3px solid var(--secondary);
+    padding-left: 15px;
+}
+
+.task-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, #ef5350 0%, #d32f2f 100%);
+    color: var(--white);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(239, 83, 80, 0.3);
+}
+
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(239, 83, 80, 0.4);
+}
+
+/* Сообщение о пустом списке */
+.empty-message {
+    text-align: center;
+    color: var(--text-light);
+    padding: 60px 30px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px var(--shadow);
+    border: 2px dashed var(--secondary);
+}
+
+.empty-message i {
+    font-size: 4rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: block;
+}
+
+.empty-message h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.empty-message p {
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Футер */
+.footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px var(--shadow);
+    border-top: 1px solid var(--secondary);
+    margin-top: 20px;
+}
+
+.footer p {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.stats span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    color: var(--text-dark);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stats i {
+    color: var(--primary-dark);
+}
+
+/* Адаптивность для планшетов */
+@media (min-width: 768px) {
+    .main {
+        grid-template-columns: 1fr 1.5fr;
+        gap: 50px;
+    }
+    
+    .btn-add {
+        width: auto;
+        margin-top: 0;
+    }
+    
+    .tasks-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Адаптивность для десктопов */
+@media (min-width: 1024px) {
+    .tasks-list {
+        grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    }
+    
+    .header h1 {
+        font-size: 3.2rem;
+    }
+    
+    .logo i {
+        font-size: 3.5rem;
+    }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .header {
+        padding: 20px 15px;
+        margin-bottom: 25px;
+    }
+    
+    .logo {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .add-task,
+    .task-card {
+        padding: 20px;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .section-header i {
+        font-size: 2rem;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+    
+    .stats span {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 320px) {
+    .header h1 {
+        font-size: 1.7rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    input[type="text"],
+    textarea {
+        padding: 14px;
+        font-size: 15px;
+    }
+    
+    .btn-add,
+    .btn-delete {
+        width: 100%;
+        padding: 16px;
+    }
+    
+    .task-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .task-title {
+        padding-right: 0;
+    }
+}
